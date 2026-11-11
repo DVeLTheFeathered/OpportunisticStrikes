@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using DVeLsCommonLibrary;
+using UnityEngine;
 using Verse;
 
 namespace OpportunisticStrikes.Settings
@@ -10,6 +11,7 @@ namespace OpportunisticStrikes.Settings
         public OSMod(ModContentPack content) : base(content)
         {
             settings = GetSettings<OSSettings>();
+            DCLFeatures.RequestFeatures(Content.PackageIdPlayerFacing, DCLFeature.CustomDrawStat);
         }
 
         public override string SettingsCategory()
