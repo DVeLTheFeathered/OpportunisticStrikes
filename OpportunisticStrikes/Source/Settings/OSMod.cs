@@ -11,7 +11,7 @@ namespace OpportunisticStrikes.Settings
         public OSMod(ModContentPack content) : base(content)
         {
             settings = GetSettings<OSSettings>();
-            DCLFeatures.RequestFeatures(Content.PackageIdPlayerFacing, DCLFeature.CustomDrawStat);
+            DCLFeatureManager.RequestFeatures(Content.PackageIdPlayerFacing, DCLFeatureId.CustomDrawStat);
         }
 
         public override string SettingsCategory()

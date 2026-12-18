@@ -1,14 +1,15 @@
 ﻿using HarmonyLib;
+using RimWorld;
 using Verse;
 
-namespace OpportunisticStrikes.HarmonyPatches.Verb_MeleeAttack
+namespace OpportunisticStrikes.HarmonyPatches.Verb_MeleeAttackPatches
 {
-    [HarmonyPatch(typeof(RimWorld.Verb_MeleeAttack), nameof(RimWorld.Verb_MeleeAttack.CreateCombatLog))]
+    [HarmonyPatch(typeof(Verb_MeleeAttack), nameof(Verb_MeleeAttack.CreateCombatLog))]
     public static class CreateCombatLogPatch
     {
         
         public static void Postfix(
-            RimWorld.Verb_MeleeAttack __instance, 
+            Verb_MeleeAttack __instance, 
             Verse.BattleLogEntry_MeleeCombat __result)
         {
             var aoo = __instance.CasterPawn.PawnOSVerb();

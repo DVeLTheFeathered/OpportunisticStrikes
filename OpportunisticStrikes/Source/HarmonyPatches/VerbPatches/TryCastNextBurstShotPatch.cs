@@ -2,15 +2,13 @@
 using OpportunisticStrikes.Settings;
 using Verse;
 
-namespace OpportunisticStrikes.HarmonyPatches.Verb
+namespace OpportunisticStrikes.HarmonyPatches.VerbPatches
 {
     
-    [HarmonyPatch(typeof(Verse.Verb), "TryCastNextBurstShot")]
+    [HarmonyPatch(typeof(Verb), "TryCastNextBurstShot")]
     public static class TryCastNextBurstShotPatch
     {
-        // TODO should check compatibility with DualWield
-        // https://github.com/MemeGoddess/DualWield/tree/master/Source/Harmony
-        public static void Postfix(Verse.Verb __instance)
+        public static void Postfix(Verb __instance)
         {
             #region Exit if situation is unrelated to OS
             

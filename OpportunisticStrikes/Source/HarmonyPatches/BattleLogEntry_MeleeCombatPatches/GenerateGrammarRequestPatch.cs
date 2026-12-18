@@ -1,14 +1,15 @@
 ﻿using HarmonyLib;
 using OpportunisticStrikes.Settings;
+using Verse;
 using Verse.Grammar;
 
-namespace OpportunisticStrikes.HarmonyPatches.BattleLogEntry_MeleeCombat
+namespace OpportunisticStrikes.HarmonyPatches.BattleLogEntry_MeleeCombatPatches
 {
-    [HarmonyPatch(typeof(Verse.BattleLogEntry_MeleeCombat), "GenerateGrammarRequest")]
+    [HarmonyPatch(typeof(BattleLogEntry_MeleeCombat), "GenerateGrammarRequest")]
     public static class GenerateGrammarRequestPatch
     {
         
-        public static void Postfix(Verse.BattleLogEntry_MeleeCombat __instance, GrammarRequest __result)
+        public static void Postfix(BattleLogEntry_MeleeCombat __instance, GrammarRequest __result)
         {
             if (__instance.def == CachedValues.MeleeAttackCombo && OSSettings.MarkOSVerbsInCombatLog)
                 __result.Rules.Add(CachedValues.OSRule);

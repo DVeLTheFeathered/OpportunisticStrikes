@@ -2,11 +2,12 @@
 using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
+using RimWorld;
 using Verse;
 
-namespace OpportunisticStrikes.HarmonyPatches.Verb_MeleeAttack
+namespace OpportunisticStrikes.HarmonyPatches.Verb_MeleeAttackPatches
 {
-    [HarmonyPatch(typeof(RimWorld.Verb_MeleeAttack), "TryCastShot")]
+    [HarmonyPatch(typeof(Verb_MeleeAttack), "TryCastShot")]
     public static class TryCastShotPatch
     {
         /// <summary>
@@ -75,7 +76,7 @@ namespace OpportunisticStrikes.HarmonyPatches.Verb_MeleeAttack
                 break;
             }
 
-            if (!patched) Log.Error($"Attack Of Opportunity: Failed to patch {nameof(RimWorld.Verb_MeleeAttack)}.TryCastShot with {nameof(BurstingMeleeVerbsTranspiler)}. Most probable reason - Rimworld update or another mod messing with this method");
+            if (!patched) Log.Error($"Attack Of Opportunity: Failed to patch {nameof(Verb_MeleeAttack)}.TryCastShot with {nameof(BurstingMeleeVerbsTranspiler)}. Most probable reason - Rimworld update or another mod messing with this method");
             return finalInstructions;
         }
 
@@ -206,16 +207,16 @@ namespace OpportunisticStrikes.HarmonyPatches.Verb_MeleeAttack
                 patched = true;
                 break;
             }
-            if (!patched) Log.Error($"Attack Of Opportunity: Failed to patch {nameof(RimWorld.Verb_MeleeAttack)}.TryCastShot with {nameof(RefactoringDeflectionTranspiler)}. Most probable reason - Rimworld update or another mod messing with this method");
+            if (!patched) Log.Error($"Attack Of Opportunity: Failed to patch {nameof(Verb_MeleeAttack)}.TryCastShot with {nameof(RefactoringDeflectionTranspiler)}. Most probable reason - Rimworld update or another mod messing with this method");
             return finalInstructions;
         }
 
-        public static void DeflectionRefactor(this RimWorld.Verb_MeleeAttack verb, Pawn currentTarget)
+        public static void DeflectionRefactor(this Verb_MeleeAttack verb, Pawn currentTarget)
         {
-            MethodInfo applyMeleeDamageToTarget = AccessTools.Method(typeof(RimWorld.Verb_MeleeAttack), "ApplyMeleeDamageToTarget");
+            MethodInfo applyMeleeDamageToTarget = AccessTools.Method(typeof(Verb_MeleeAttack), "ApplyMeleeDamageToTarget");
             DamageWorker.DamageResult target = (DamageWorker.DamageResult)applyMeleeDamageToTarget.Invoke(verb, new object[] { verb.CurrentTarget });
             if (currentTarget != null && (double)target.totalDamageDealt > 0.0) {
-                MethodInfo applyMeleeSlaveSuppression = AccessTools.Method(typeof(RimWorld.Verb_MeleeAttack), "ApplyMeleeSlaveSuppression");
+                MethodInfo applyMeleeSlaveSuppression = AccessTools.Method(typeof(Verb_MeleeAttack), "ApplyMeleeSlaveSuppression");
                 applyMeleeSlaveSuppression.Invoke(verb, new object[] { currentTarget, target.totalDamageDealt });
             }
             if (target.stunned && target.parts.NullOrEmpty<BodyPartRecord>()) return;

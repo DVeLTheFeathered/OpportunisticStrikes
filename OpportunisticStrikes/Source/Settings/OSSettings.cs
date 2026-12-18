@@ -1,9 +1,7 @@
-﻿using DVeLsCommonLibrary.UserInterface;
-using RimWorld;
+﻿using RimWorld;
 using System;
 using System.Collections.Generic;
-using System.Reflection;
-using System.Security.Policy;
+using DVeLsCommonLibrary.Internal.UserInterface;
 using UnityEngine;
 using Verse;
 
@@ -250,9 +248,9 @@ namespace OpportunisticStrikes.Settings
 
         public static bool InterruptingResult(MeleeAttackResult result) => interruptions.Contains(result);
 
-        /// <summary>
+        /// <returns>
         /// Result is in "Rimworld"-style percents (1% returns 0.01f)
-        /// </summary>
+        /// </returns>
         public static float VerbChanceFromSkill(int meleeSkill) => (verbChanceAtMelee0 + (verbChanceAtMelee20 - verbChanceAtMelee0) * meleeSkill / 20) / 100;
 
         /// <param name="cooldown">Cooldown in ticks</param>
@@ -269,7 +267,7 @@ namespace OpportunisticStrikes.Settings
             return ignoreTooFastAttacks && verb.verbProps.AdjustedCooldownTicks(verb, verb.CasterPawn) <= attackTooFastThreshold;
         }
 
-        public void ResetToDefaults()
+        public static void ResetToDefaults()
         {
             // TODO Check before release
             ticksBetweenOSVerbs = ticksBetweenOSVerbsDefault;
@@ -300,7 +298,7 @@ namespace OpportunisticStrikes.Settings
             // TODO do not forget to save
             base.ExposeData();
             Scribe_Values.Look(ref ticksBetweenOSVerbs, "ticksBetweenOSVerbs", ticksBetweenOSVerbsDefault);
-            if (!ticksBetweenOSVerbsLoaded.HasValue) ticksBetweenOSVerbsLoaded = ticksBetweenOSVerbs;
+            ticksBetweenOSVerbsLoaded ??= ticksBetweenOSVerbs;
             
             Scribe_Values.Look(ref verbChanceAtMelee0, "verbChanceAtMelee0", verbChanceAtMelee0Deault);
             Scribe_Values.Look(ref verbChanceAtMelee20, "verbChanceAtMelee20", verbChanceAtMelee20Default);

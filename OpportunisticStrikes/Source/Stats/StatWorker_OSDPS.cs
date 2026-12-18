@@ -1,13 +1,11 @@
-﻿using DVeLsCommonLibrary;
-using LudeonTK;
-using OpportunisticStrikes;
+﻿using LudeonTK;
 using OpportunisticStrikes.Settings;
 using RimWorld;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using DVeLsCommonLibrary.UserInterface;
+using DVeLsCommonLibrary.Features.CustomDrawStat;
+using DVeLsCommonLibrary.Internal.UserInterface;
 using UnityEngine;
 using Verse;
 
